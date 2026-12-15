@@ -17,9 +17,20 @@ function M.RunApp(app)
 	return hl.dsp.exec_cmd("uwsm app -- " .. app)
 end
 
-function M.notify(msg)
+-- function M.notify(msg)
+-- 	hl.notification.create({
+-- 		text = msg,
+-- 		time = 3000,
+-- 		font_size = 22,
+-- 		color = "rgb(ff0000)",
+-- 		icon = "info",
+-- 	})
+-- end
+function M.notify(title, body)
+	-- hl.dsp.exec_cmd("noctalia msg notification-show '"..title.."' '"..body.."'") 
+	-- hl.dsp.exec_cmd("noctalia msg notification-show 'one'") 
 	hl.notification.create({
-		text = msg,
+		text = body,
 		time = 3000,
 		font_size = 22,
 		color = "rgb(ff0000)",
@@ -53,7 +64,7 @@ function M.switch_layout()
 	else
 		hl.workspace_rule({ workspace = tostring(workspace.id), layout = next_layout })
 	end
-	M.notify("Current layout: " .. next_layout)
+	M.notify("Hyprland layout", "Current layout: " .. next_layout)
 end
 -- function M.switch_layout()
 -- 	local current = hl.get_active_workspace().tiled_layout
@@ -111,16 +122,16 @@ function M.toggleTouchpad()
 	if touchpad_enabled then
 		if pcall(touchpadWriteState, 0) then
 			setTouchPadState("false")
-			M.notify("Touchpad disabled")
+			M.notify("Touchpad", "disabled")
 		else
-			M.notify("Failed to disable Touchpad")
+			M.notify("Touchpad", "Failed to disable Touchpad")
 		end
 	else
 		if pcall(touchpadWriteState, 1) then
 			setTouchPadState("true")
-			M.notify("Touchpad enabled")
+			M.notify("Touchpad", "enabled")
 		else
-			M.notify("Failed to enable Touchpad")
+			M.notify("Touchpad", "Failed to enable Touchpad")
 		end
 	end
 end

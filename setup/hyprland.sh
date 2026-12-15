@@ -4,10 +4,10 @@ source ./shared.sh
 
 PACKAGES=(
   brightnessctl
-  hypridle
+  # hypridle
   hyprland
-  hyprlock
-  hyprpaper
+  # hyprlock
+  # hyprpaper
   hyprpolkitagent
   hyprsunset
   libnotify
